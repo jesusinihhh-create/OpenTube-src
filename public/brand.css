@@ -1,0 +1,88 @@
+/* OpenTube v10 brand layer: new icon, splash, welcome banner, footer, scroll helpers. Loaded after style.css. */
+:root{--ot-red:#d9262c;--ot-deep:#5e0b12}
+
+/* header logo uses the real icon */
+.logo{display:flex;align-items:center;gap:8px}
+.logo i{background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important;display:inline-flex;line-height:0}
+.logo i img{width:36px;height:36px;display:block;filter:drop-shadow(0 4px 8px rgba(217,38,44,.45));transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+.logo:hover i img{transform:rotate(-10deg) scale(1.14)}
+.logo span{font-size:21px}
+.logo span b{color:var(--ot-red);-webkit-text-fill-color:var(--ot-red);font-weight:800}
+html.disco .logo i{animation:none}
+html.disco .logo i img{animation:otspin 3s linear infinite}
+:root[data-neon="1"] .logo i img{filter:drop-shadow(0 0 12px var(--n1))}
+
+/* scroll progress bar */
+#otbar{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--ot-red),#ff7a59,#6a5cff);box-shadow:0 0 10px var(--ot-red);transition:width .1s linear;pointer-events:none}
+
+/* splash screen */
+#otsplash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:radial-gradient(60vmax 50vmax at 50% 40%,#2a0509,#0d0305 70%);color:#fff;transition:opacity .55s ease,visibility .55s}
+#otsplash.out{opacity:0;visibility:hidden}
+#otsplash .box{text-align:center}
+#otsplash img{width:132px;height:132px;animation:otpop .9s cubic-bezier(.2,.9,.3,1.3) both,otfloat 3s ease-in-out .9s infinite;filter:drop-shadow(0 18px 30px rgba(217,38,44,.55))}
+#otsplash h1{margin:14px 0 4px;font-size:34px;letter-spacing:-1px;animation:otup .7s .35s both}
+#otsplash h1 b{color:#ff4b52}
+#otsplash p{margin:0;color:#c9a2a5;animation:otup .7s .5s both}
+#otsplash .ld{width:150px;height:4px;border-radius:4px;background:#ffffff22;margin:22px auto 0;overflow:hidden}
+#otsplash .ld::after{content:"";display:block;height:100%;width:40%;border-radius:4px;background:linear-gradient(90deg,#ff4b52,#ff9d7a);animation:otload 1.1s ease-in-out infinite}
+
+/* welcome banner on Home */
+.otwel{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin:4px 0 18px;padding:26px 30px;border-radius:22px;color:#fff;background:radial-gradient(40rem 22rem at 100% 0,#ff5a4a66,transparent 60%),radial-gradient(34rem 20rem at 0 100%,#6a5cff55,transparent 60%),linear-gradient(135deg,#b71c24,#6e0d15 60%,#3a060b);box-shadow:0 22px 50px -24px var(--ot-red)}
+.otwel::before,.otwel::after{content:"";position:absolute;border-radius:50%;background:#ffffff12;pointer-events:none}
+.otwel::before{width:260px;height:260px;right:-70px;top:-90px;animation:otfloat 7s ease-in-out infinite}
+.otwel::after{width:150px;height:150px;right:120px;bottom:-80px;animation:otfloat 9s ease-in-out -3s infinite}
+.otwel img{width:116px;height:116px;position:relative;z-index:1;animation:otfloat 4s ease-in-out infinite;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+.otwel .tx{position:relative;z-index:1}
+.otwel h2{margin:0 0 6px;font-size:30px;letter-spacing:-.8px;line-height:1.1}
+.otwel p{margin:0 0 14px;color:#ffd9db;max-width:560px}
+.otwel .cta{display:flex;flex-wrap:wrap;gap:8px}
+.otwel .cta button{background:#ffffff22;border:1px solid #ffffff44;color:#fff;font-weight:600;backdrop-filter:blur(6px)}
+.otwel .cta button.first{background:#fff;color:#a8161d;border-color:#fff}
+.otwel .cta button:hover{transform:translateY(-2px)}
+.otwel .x{position:absolute;right:12px;top:10px;z-index:2;background:#00000030;border:0;color:#fff;width:28px;height:28px;padding:0;border-radius:50%;line-height:1}
+.otperks{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.otperks span{font-size:12.5px;background:#00000030;border:1px solid #ffffff22;border-radius:20px;padding:4px 10px}
+
+/* sidebar brand card */
+.otcard{margin:14px 6px 6px;padding:14px;border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--ot-red) 18%,var(--bg2)),var(--bg2));border:1px solid color-mix(in srgb,var(--ot-red) 22%,transparent);font-size:13px;line-height:1.35}
+.otcard img{width:42px;height:42px;float:left;margin:0 10px 4px 0}
+.otcard b{display:block}
+.otcard .meta{font-size:12px}
+.otcard a{display:inline-block;margin-top:8px;padding:5px 12px;font-size:12px;font-weight:600;border-radius:20px;background:var(--ot-red);color:#fff;cursor:pointer}
+
+/* footer */
+#otfoot{margin:40px 0 10px;padding:22px 4px 8px;border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;color:var(--tx2);font-size:13px}
+#otfoot img{width:30px;height:30px}
+#otfoot .br{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--tx);font-size:15px}
+#otfoot nav{all:unset;display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+#otfoot a{cursor:pointer;padding:0;display:inline}
+#otfoot a:hover{color:var(--tx);text-decoration:underline;background:none}
+
+/* back to top */
+#ottop{position:fixed;right:18px;bottom:78px;z-index:20;width:46px;height:46px;padding:0;border-radius:50%;background:linear-gradient(145deg,#ef4b53,#a8161d);color:#fff;border:0;font-size:20px;box-shadow:0 10px 24px -6px var(--ot-red);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
+#ottop.on{opacity:1;transform:none;pointer-events:auto}
+#ottop:hover{filter:brightness(1.08)}
+
+/* card polish */
+.card .th{transition:transform .3s cubic-bezier(.2,.75,.2,1),box-shadow .3s}
+.card:hover .th{transform:translateY(-4px) scale(1.012);box-shadow:0 16px 30px -14px rgba(217,38,44,.55)}
+::selection{background:var(--ot-red);color:#fff}
+
+@keyframes otspin{to{transform:rotate(360deg)}}
+@keyframes otfloat{50%{transform:translateY(-9px)}}
+@keyframes otpop{from{transform:scale(.3) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes otup{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes otload{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+
+@media(max-width:860px){
+  .otwel{grid-template-columns:1fr;text-align:center;padding:22px 18px}
+  .otwel img{margin:0 auto;width:92px;height:92px}
+  .otwel p{margin-left:auto;margin-right:auto}
+  .otwel .cta,.otperks{justify-content:center}
+  .logo i+span{display:inline!important;font-size:18px}
+  #ottop{bottom:84px;right:12px}
+  #otfoot nav{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){#otsplash img,.otwel img,.otwel::before,.otwel::after,#otsplash .ld::after{animation:none!important}}
+:root[data-style="simple"] .otwel::before,:root[data-style="simple"] .otwel::after{display:none}
+:root[data-style="simple"] .otwel{box-shadow:none}
